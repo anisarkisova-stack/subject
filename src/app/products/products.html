@@ -1,0 +1,23 @@
+<div class="products-wrapper">
+  <h3>პროდუქტები</h3>
+
+  <input
+    [(ngModel)]="searchTerm"
+    (ngModelChange)="onSearch()"
+    placeholder="ძიება..."
+  />
+
+  @if (products.length === 0) {
+    <p class="empty">პროდუქტი ვერ მოიძებნა</p>
+  }
+
+  <div class="product-list">
+    @for (product of products; track product.id) {
+      <div class="product-card">
+        <span class="name">{{ product.name }}</span>
+        <span class="category">{{ product.category }}</span>
+        <span class="price">{{ product.price }}₾</span>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="eb-wrapper">
+  <h3>Event Bus</h3>
+
+  <div class="section">
+    <h4>მომხმარებელი</h4>
+    <div class="row">
+      <input [(ngModel)]="usernameInput" placeholder="სახელი..." />
+      <button (click)="emitLogin()">LOGIN</button>
+      <button class="secondary" (click)="emitLogout()">LOGOUT</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h4>შეტყობინება</h4>
+    <div class="row">
+      <input [(ngModel)]="notificationInput" placeholder="ტექსტი..." />
+      <select [(ngModel)]="notificationLevel">
+        <option value="info">info</option>
+        <option value="warning">warning</option>
+        <option value="error">error</option>
+      </select>
+      <button (click)="emitNotification()">NOTIFICATION</button>
+    </div>
+  </div>
+
+  <div class="logs">
+
+    <div class="log-box">
+      <h4>LOGIN ლოგი</h4>
+      @if (loginLog.length === 0) {
+        <p class="empty">ცარიელია</p>
+      }
+      @for (entry of loginLog; track $index) {
+        <div class="entry login">{{ entry.text }}</div>
+      }
+    </div>
+
+    <div class="log-box">
+      <h4>LOGOUT ლოგი</h4>
+      @if (logoutLog.length === 0) {
+        <p class="empty">ცარიელია</p>
+      }
+      @for (entry of logoutLog; track $index) {
+        <div class="entry logout">{{ entry.text }}</div>
+      }
+    </div>
+
+    <div class="log-box">
+      <h4>NOTIFICATION ლოგი</h4>
+      @if (notificationLog.length === 0) {
+        <p class="empty">ცარიელია</p>
+      }
+      @for (entry of notificationLog; track $index) {
+        <div class="entry" [class]="entry.type">{{ entry.text }}</div>
+      }
+    </div>
+
+  </div>
+</div>

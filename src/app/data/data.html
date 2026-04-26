@@ -1,0 +1,31 @@
+<div class="data-wrapper">
+  <h3>მომხმარებლები</h3>
+
+  <div class="actions">
+    <button (click)="load()">ჩატვირთვა</button>
+    <button class="clear" (click)="clearCache()">cache-ის გასუფთავება</button>
+  </div>
+
+  @if (loading) {
+    <p class="loading">იტვირთება...</p>
+  }
+
+  @if (error) {
+    <p class="error"> {{ error }}</p>
+  }
+
+  @if (users && !loading) {
+    <div class="user-list">
+      @for (user of users; track user.id) {
+        <div class="user-card">
+          <span class="name">{{ user.name }}</span>
+          <span class="email">{{ user.email }}</span>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!users && !loading && !error) {
+    <p class="empty">ჩასატვირთად დააჭირე ღილაკს</p>
+  }
+</div>

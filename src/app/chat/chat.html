@@ -1,0 +1,26 @@
+<div class="chat-wrapper">
+  <div class="messages-box">
+    <h3>ჩატი</h3>
+    @if (messages.length === 0) {
+      <p class="empty">შეტყობინებები არ არის</p>
+    }
+    @for (msg of messages; track $index) {
+      <div class="message" [class.user2]="msg.user === 'User2'">
+        <strong>{{ msg.user }}:</strong> {{ msg.message }}
+      </div>
+    }
+  </div>
+
+  <div class="users-panel">
+    <div class="user-box">
+      <h4>User1</h4>
+      <input [(ngModel)]="user1Input" placeholder="შეტყობინება..." />
+      <button (click)="sendFromUser1()">გაგზავნა</button>
+    </div>
+    <div class="user-box">
+      <h4>User2</h4>
+      <input [(ngModel)]="user2Input" placeholder="შეტყობინება..." />
+      <button (click)="sendFromUser2()">გაგზავნა</button>
+    </div>
+  </div>
+</div>
